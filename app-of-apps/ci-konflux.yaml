@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-python-2-konflux
+  namespace: tssc-gitops
+  finalizers: ["resources-finalizer.argocd.argoproj.io"]
+spec:
+  project: default
+  source:
+    path: ./components/demo-python-2/overlays/konflux
+    repoURL: https://github.com/enterprisewebservice/demo-python-2-gitops.git
+    targetRevision: main
+  destination:
+    namespace: default-tenant
+    server: https://kubernetes.default.svc
+  ignoreDifferences:
+    - group: appstudio.redhat.com
+      kind: Component
+      jsonPointers:
+        - /metadata/annotations
+        - /status
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: false
+    syncOptions:
+      - CreateNamespace=false
+      - PruneLast=true

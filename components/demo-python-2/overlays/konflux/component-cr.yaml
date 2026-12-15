@@ -1,0 +1,16 @@
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: demo-python-2
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac
+spec:
+  application: demo-python-2
+  componentName: demo-python-2
+  containerImage: "quay-quay-quay-test.apps.salamander.aimlworkbench.com/deanpeterson/demo-python-2"
+  source:
+    git:
+      revision: main
+      url: https://github.com/enterprisewebservice/demo-python-2
+      dockerfileUrl: docker/Dockerfile
+      context: ./
