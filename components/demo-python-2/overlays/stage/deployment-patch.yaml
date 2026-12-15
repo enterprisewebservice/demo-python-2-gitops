@@ -12,5 +12,5 @@ spec:
   template: 
     spec:
       containers:
-      - image: quay-quay-quay-test.apps.salamander.aimlworkbench.com/deanpeterson/demo-python-2:4f915a022cb7c8a67baa57514759d10e9020c752
+      - image: quay.io/redhat-appstudio/rhtap-task-runner:latest
         name: container-image  
